@@ -470,6 +470,16 @@ function scheduleNeighbourPrefetch(center=meta){
   if(typeof window.requestIdleCallback==='function')prefetchIdleId=window.requestIdleCallback(run,{timeout:2200});
   else prefetchTimer=setTimeout(run,1300);
 }
+function prepareOpeningCollection(){
+  const loadNext=async index=>{
+    if(destroyed||opening?.done||index>=FILM.length)return;
+    const project=FILM[index];
+    if(!models.get(project.id)?.ready)
+      await prepareProject(project).catch(error=>console.warn('Opening disc prefetch failed:',project.id,error));
+    if(!destroyed&&!opening?.done)setTimeout(()=>loadNext(index+1),32);
+  };
+  setTimeout(()=>loadNext(0),120);
+}
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const openingEnv=createNightEnvironment(renderer),env=createProjectsEnvironment(renderer);scena.environment=env;
 let studioEnv=null;
@@ -491,9 +501,9 @@ const nearby=FILM.filter((_,index)=>Math.abs(index-attivo)<=radius);
 const ready=Promise.all(nearby.map(prepareProject)).then(()=>{
   criticalReady=true;root.dataset.criticalReady='true';
   root.querySelector('[data-attesa]').classList.add('via');root.querySelector('[data-attesa]').setAttribute('aria-hidden','true');
-  // Initial paint uses only the active disc and its visible neighbours.
-  // More project assets are prefetched during idle time as the visitor browses.
-  scheduleNeighbourPrefetch(attivo);
+  // The first-visit opening reveals every disc; prepare them while its cover transition plays.
+  if(prepareOpening)prepareOpeningCollection();
+  else scheduleNeighbourPrefetch(attivo);
 });
 const introArtwork=await openingArtwork;
 return {
