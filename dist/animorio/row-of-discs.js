@@ -218,7 +218,7 @@ function scheda(i, immediate = false) {
 
 function vai(i){
   const target=Math.max(0,Math.min(FILM.length-1,i)),request=++pendingSelection;
-  const commit=()=>{if(request!==pendingSelection||destroyed)return;meta=target;if(FILM[meta]?.id!==tapSelectedId)tapSelectedId=null;if(RIDOTTO)testa=meta;};
+  const commit=()=>{if(request!==pendingSelection||destroyed)return;meta=target;if(FILM[meta]?.id!==tapSelectedId)tapSelectedId=null;if(RIDOTTO)testa=meta;scheduleNeighbourPrefetch(target);};
   if(models.get(FILM[target].id)?.ready)commit();else prepareProject(FILM[target]).then(commit);
 }
 let traccia = 0;
@@ -414,10 +414,10 @@ function activate(){
   scope.on(tela,'pointermove',onMove);
   scope.on(galleria,'pointerleave',()=>{puntatoreSopra=false;});
   scope.on(window,'blur',()=>{trascina=null;puntatoreSopra=false;hoverHit=null;hoveredProjectId=null;vai(Math.round(testa));vel=0;});
-  misura();gsap.ticker.add(fotogramma);
+  misura();gsap.ticker.add(fotogramma);scheduleNeighbourPrefetch(meta);
 }
 function deactivate(){
-  if(!enabled)return;enabled=false;scope.close();gsap.ticker.remove(fotogramma);trascina=null;vel=0;wheel.reset();
+  if(!enabled)return;enabled=false;cancelNeighbourPrefetch();scope.close();gsap.ticker.remove(fotogramma);trascina=null;vel=0;wheel.reset();
   reviewSweep=null;root.dataset.reviewSweep='';
   puntatoreSopra=false;hoverHit=null;hoveredProjectId=null;traccia=0;
   Object.assign(root.dataset,{hoveredProjectId:'',markerStrength:'0'});sg.clearRect(0,0,galleria.clientWidth,galleria.clientHeight);
@@ -443,6 +443,33 @@ function prepareProject(project){
   })();
   assetTasks.set(project.id,task);return task;
 }
+let prefetchTimer=null,prefetchIdleId=null,prefetchRevision=0;
+function cancelNeighbourPrefetch(){
+  prefetchRevision++;
+  if(prefetchIdleId!==null&&typeof window.cancelIdleCallback==='function')window.cancelIdleCallback(prefetchIdleId);
+  if(prefetchTimer!==null)clearTimeout(prefetchTimer);
+  prefetchIdleId=prefetchTimer=null;
+}
+function scheduleNeighbourPrefetch(center=meta){
+  if(!enabled||!criticalReady||destroyed||document.body.classList.contains('detail-open'))return;
+  cancelNeighbourPrefetch();
+  const revision=prefetchRevision,run=async()=>{
+    prefetchIdleId=null;prefetchTimer=null;
+    if(revision!==prefetchRevision||destroyed||!enabled||!criticalReady||document.body.classList.contains('detail-open'))return;
+    if(document.body.classList.contains('opening-active')||document.documentElement.classList.contains('opening-pending')){
+      prefetchTimer=setTimeout(()=>scheduleNeighbourPrefetch(center),500);return;
+    }
+    const index=Math.max(0,Math.min(FILM.length-1,Math.round(center)));
+    for(const candidate of [index-2,index+2]){
+      if(revision!==prefetchRevision||destroyed||!enabled||document.body.classList.contains('detail-open'))return;
+      const project=FILM[candidate];
+      if(!project||models.get(project.id)?.ready)continue;
+      await prepareProject(project).catch(error=>console.warn("Background project prefetch failed:",project.id,error));
+    }
+  };
+  if(typeof window.requestIdleCallback==='function')prefetchIdleId=window.requestIdleCallback(run,{timeout:2200});
+  else prefetchTimer=setTimeout(run,1300);
+}
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const openingEnv=createNightEnvironment(renderer),env=createProjectsEnvironment(renderer);scena.environment=env;
 let studioEnv=null;
@@ -464,16 +491,9 @@ const nearby=FILM.filter((_,index)=>Math.abs(index-attivo)<=radius);
 const ready=Promise.all(nearby.map(prepareProject)).then(()=>{
   criticalReady=true;root.dataset.criticalReady='true';
   root.querySelector('[data-attesa]').classList.add('via');root.querySelector('[data-attesa]').setAttribute('aria-hidden','true');
-  // First paint has priority. The remaining project-keyed maps use exactly the
-  // same finish, loaded in the background before their discs are exposed.
-  setTimeout(async()=>{
-    // Demand loads remain immediate and share prepareProject's cached promise.
-    for(const project of FILM){
-      if(destroyed)return;
-      if(!assetTasks.has(project.id))await prepareProject(project).catch(console.warn);
-      await new Promise(resolve=>setTimeout(resolve,32));
-    }
-  },120);
+  // Initial paint uses only the active disc and its visible neighbours.
+  // More project assets are prefetched during idle time as the visitor browses.
+  scheduleNeighbourPrefetch(attivo);
 });
 const introArtwork=await openingArtwork;
 return {
