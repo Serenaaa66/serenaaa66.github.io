@@ -1,6 +1,6 @@
 # Listening Room
 
-Design engineering portfolio: **https://serenaaa66.github.io/**
+portfolio: **https://serenaaa66.github.io/**
 
 ## Editing
 
