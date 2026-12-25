@@ -12,7 +12,7 @@
   <link rel="preload" href="./assets/fonts/private-evaluation/PPMuseum-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{const q=new URLSearchParams(location.search),local=['127.0.0.1','localhost'].includes(location.hostname);if(!location.hash&&(!sessionStorage.getItem('lr-opening-seen')||local&&q.has('intro-review')||q.get('replay-opening')==='1')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening-pending');}catch{}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M20 1a19 19 0 1 0 0 38 19 19 0 1 0 0-38m0 15a4 4 0 1 1 0 8 4 4 0 1 1 0-8'/%3E%3C/svg%3E">
-  <script>if(document.documentElement.classList.contains('opening-pending')){const portraitPreload=document.createElement('link');portraitPreload.rel='preload';portraitPreload.as='image';portraitPreload.href='./assets/opening/siyi-yu-sketch.webp';portraitPreload.fetchPriority='high';document.head.append(portraitPreload);}</script>
+  <script>if(document.documentElement.classList.contains('opening-pending')){const portraitPreload=document.createElement('link');portraitPreload.rel='preload';portraitPreload.as='image';portraitPreload.href='./assets/opening/serena-sketch.webp';portraitPreload.fetchPriority='high';document.head.append(portraitPreload);}</script>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./opening-flaps.css">
   <link rel="stylesheet" href="./detail-next.css">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./game-player.css">
   <link rel="stylesheet" href="./profile-dialog.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
   <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">Light mode ◑</button>
@@ -62,11 +63,11 @@
     <canvas class="marker-canvas" data-segno aria-hidden="true"></canvas>
     <p class="waiting" data-attesa role="status">Loading the collection…</p>
   </div>
-  <header class="navigation"><button id="profile-trigger" class="profile-trigger" type="button" aria-label="Open Siyi Yu's profile" aria-haspopup="dialog" aria-controls="profile-dialog" aria-expanded="false"><span class="profile-portrait" aria-hidden="true"><img class="profile-portrait-light" src="./assets/opening/siyi-yu-sketch.webp" alt="" width="887" height="940" decoding="async"><img class="profile-portrait-dark" src="./assets/opening/siyi-yu-profile-dark.webp" alt="" width="512" height="512" decoding="async"></span></button><nav aria-label="Main navigation"><button id="nav-projects" class="category active" aria-pressed="true">Projects</button><button id="index-toggle" aria-expanded="false" aria-controls="index-panel">Index ⌄</button></nav><button id="sound-toggle" aria-label="Play audio preview" aria-pressed="false">Sound <span id="sound-label">off</span></button></header>
+  <header class="navigation"><button id="profile-trigger" class="profile-trigger" type="button" aria-label="Open Serena's profile" aria-haspopup="dialog" aria-controls="profile-dialog" aria-expanded="false"><span class="profile-portrait" aria-hidden="true"><img class="profile-portrait-light" src="./assets/opening/serena-sketch.webp" alt="" width="887" height="940" decoding="async"><img class="profile-portrait-dark" src="./assets/opening/serena-profile-dark.webp" alt="" width="512" height="512" decoding="async"></span></button><nav aria-label="Main navigation"><button id="nav-projects" class="category active" aria-pressed="true">Projects</button><button id="index-toggle" aria-expanded="false" aria-controls="index-panel">Index ⌄</button></nav><button id="sound-toggle" aria-label="Play audio preview" aria-pressed="false">Sound <span id="sound-label">off</span></button></header>
   <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-name" aria-describedby="profile-intro">
     <div class="profile-toolbar"><button id="profile-close" class="profile-close" type="button" aria-label="Close profile" autofocus><span aria-hidden="true">×</span></button></div>
     <div class="profile-card">
-      <header class="profile-heading"><span class="profile-portrait profile-portrait--large" aria-hidden="true"><img class="profile-portrait-light" src="./assets/opening/siyi-yu-sketch.webp" alt="" width="887" height="940" decoding="async"><img class="profile-portrait-dark" src="./assets/opening/siyi-yu-profile-dark.webp" alt="" width="512" height="512" decoding="async"></span><div><p class="profile-label">A little about me</p><h1 id="profile-name">Siyi Yu</h1></div></header>
+      <header class="profile-heading"><span class="profile-portrait profile-portrait--large" aria-hidden="true"><img class="profile-portrait-light" src="./assets/opening/serena-sketch.webp" alt="" width="887" height="940" decoding="async"><img class="profile-portrait-dark" src="./assets/opening/serena-profile-dark.webp" alt="" width="512" height="512" decoding="async"></span><div><p class="profile-label">A little about me</p><h1 id="profile-name">Serena</h1></div></header>
       <div class="profile-copy">
         <p id="profile-intro">I’m a Design Engineering student at the Dyson School of Design Engineering, Imperial College London. I love bridging the physical and digital worlds. I enjoy hands-on integrating hardware and software, solving practical engineering problems, and using data and simulation to drive decisions in real-world scenarios.</p>
         <p class="profile-availability">Looking for an internship to put this into practice and bring robust systems into real-world operation.</p>

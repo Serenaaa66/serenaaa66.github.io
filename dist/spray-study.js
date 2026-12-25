@@ -130,7 +130,7 @@ export const sprayProject={
       ]
     },{
       label:'Project report',title:'Explore the full project.',
-      notes:[['Team','Stanley Liu · Siyi Yu · Unico Yin · Zipei Weng · Zhuangyi Huang']],
+      notes:[['Team','Stanley Liu · Serena · Unico Yin · Zipei Weng · Zhuangyi Huang']],
       figures:report.pages
     }],
     resourcesLabel:'Project report',

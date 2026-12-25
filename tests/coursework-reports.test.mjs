@@ -6,12 +6,12 @@ import {reports} from '../worker/report-manifest.js';
 
 test('Running Blade downloads the definitive FEA report without the obsolete route', () => {
   const report = reportPreviews.fea;
-  assert.equal(report.filename, 'FEA_Siyi_Yu.pdf');
-  assert.equal(report.href, '/downloads/FEA_Siyi_Yu.pdf');
+  assert.equal(report.filename, 'FEA_Serena.pdf');
+  assert.equal(report.href, '/downloads/FEA_Serena.pdf');
   assert.equal(report.pages.length, 18);
   assert.equal(reports[report.href].size, 1094054);
   assert.equal(reports[report.href].sha256, '7dc9f17be0220d6cddf0770c5bd4caad850489721b9e476ba28c7f5b0e1e3e7f');
-  assert.equal(reports['/downloads/Siyi_Yu_Running_Blade_FEA.pdf'], undefined);
+  assert.equal(reports['/downloads/Serena_Running_Blade_FEA.pdf'], undefined);
 });
 
 test('coursework pages occur once in their intended report reels, with direct original-PDF downloads', () => {

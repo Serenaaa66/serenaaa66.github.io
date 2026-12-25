@@ -7,7 +7,7 @@ export function mountGamePlayer(detail,project){
   panel.replaceChildren();
   const make=(tag,className,text)=>{const el=document.createElement(tag);el.className=className;if(text)el.textContent=text;return el;};
   const intro=make('section','game-intro'),hero=make('div','game-intro-hero'),copy=make('div','game-intro-copy');
-  copy.append(make('p','micro','PLAYABLE PROJECT / DESIGNED & BUILT BY SIYI YU'),make('h2','game-project-title',project.name),make('h3','game-pitch','Read the water. Own the battle.'),make('p','game-intro-lede','A classic naval duel, rebuilt for deduction, deception and cinematic feedback. Outsmart an AI that hunts your fleet, challenge a friend beside you, or take the battle online.'));
+  copy.append(make('p','micro','PLAYABLE PROJECT / DESIGNED & BUILT BY SERENA'),make('h2','game-project-title',project.name),make('h3','game-pitch','Read the water. Own the battle.'),make('p','game-intro-lede','A classic naval duel, rebuilt for deduction, deception and cinematic feedback. Outsmart an AI that hunts your fleet, challenge a friend beside you, or take the battle online.'));
   const play=make('button','game-start','Start in landscape ↗');play.setAttribute('aria-expanded','false');copy.append(play,make('p','game-play-note','Landscape play · PC + mobile online · No download'));
   hero.append(copy);
   const features=make('div','game-features');

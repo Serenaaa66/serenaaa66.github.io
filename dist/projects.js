@@ -97,7 +97,7 @@ const collection = [
     hero:'./assets/games/battleship/assets/background pic.webp',heroAlt:'Orange and blue naval fleets facing one another across the ocean',
     overview:'A browser-based naval strategy game with AI and multiplayer modes',
     description:'A functional Battleship engine with cinematic UI, three AI difficulties, same-device play and room-code multiplayer.',
-    headline:'Command the ocean.',lede:'A Computing 2 game project by Siyi Yu. Deploy your fleet, read the battlefield and outmanoeuvre your opponent.',
+    headline:'Command the ocean.',lede:'A Computing 2 game project by Serena. Deploy your fleet, read the battlefield and outmanoeuvre your opponent.',
     sections:[],game:'./assets/games/battleship/index.html'
   },
   segwayProject,

@@ -2,8 +2,8 @@
 export const reportPreviews = {
   "sedan": {
     "title": "Sedan Redesign",
-    "filename": "Siyi_Yu_Thermofluids_Sedan.pdf",
-    "href": "/downloads/Siyi_Yu_Thermofluids_Sedan.pdf",
+    "filename": "Serena_Thermofluids_Sedan.pdf",
+    "href": "/downloads/Serena_Thermofluids_Sedan.pdf",
     "pages": [
       {
         "src": "/assets/projects/slow-forms/report/page-01.webp",
@@ -137,8 +137,8 @@ export const reportPreviews = {
   },
   "battery": {
     "title": "Battery Cold Plate",
-    "filename": "Siyi_Yu_Thermofluids_Battery.pdf",
-    "href": "/downloads/Siyi_Yu_Thermofluids_Battery.pdf",
+    "filename": "Serena_Thermofluids_Battery.pdf",
+    "href": "/downloads/Serena_Thermofluids_Battery.pdf",
     "pages": [
       {
         "src": "/assets/projects/a-quiet-place/report/page-01.webp",
@@ -248,8 +248,8 @@ export const reportPreviews = {
   },
   "sustainable": {
     "title": "Aircraft Seat",
-    "filename": "Siyi_Yu_Sustainable_Design_Engineering.pdf",
-    "href": "/downloads/Siyi_Yu_Sustainable_Design_Engineering.pdf",
+    "filename": "Serena_Sustainable_Design_Engineering.pdf",
+    "href": "/downloads/Serena_Sustainable_Design_Engineering.pdf",
     "pages": [
       {
         "src": "/assets/projects/soft-signals/report/page-01.webp",
@@ -479,8 +479,8 @@ export const reportPreviews = {
   },
   "fea": {
     "title": "Running Blade FEA",
-    "filename": "FEA_Siyi_Yu.pdf",
-    "href": "/downloads/FEA_Siyi_Yu.pdf",
+    "filename": "FEA_Serena.pdf",
+    "href": "/downloads/FEA_Serena.pdf",
     "pages": [
       {
         "src": "/assets/projects/common-ground/report/page-01.webp",

@@ -117,7 +117,7 @@ function fillDetail(id){
   stopCaseStudy();
   const p=byId.get(id);detail.dataset.projectId=id;$('detail-title').textContent=p.discTitle||p.name;
   $('detail-credit').replaceChildren();
-  for(const [label,value,href] of (p.credits||[['BY','SIYI YU']]).filter(([label])=>label.toUpperCase()!=='ROLE')){
+  for(const [label,value,href] of (p.credits||[['BY','SERENA']]).filter(([label])=>label.toUpperCase()!=='ROLE')){
     const item=document.createElement('span'),key=document.createElement('small'),text=document.createElement(href?'a':'span');
     key.textContent=label;text.textContent=value;
     if(href){
@@ -178,7 +178,7 @@ function openAlbum(id=state.selectedId,pushHistory=true,scrollAdvance=false){
     .add(()=>{if(state.page==='detail'){root.hidden=true;root.classList.remove('project-transition-layer');detail.classList.remove('scroll-advance-entering');if(scrollAdvance)detail.scrollTo({top:0,behavior:'instant'});$('close-panel').focus({preventScroll:true});melting?.refresh();nextFooter?.activate();diagnostics();}});
   transition.eventCallback('onInterrupt',()=>{flip?.kill();detail.classList.remove('scroll-advance-entering');});
   if(pushHistory)history.pushState({projectId:id},'',`#project/${id}`);
-  document.title=`${byId.get(id).name} — Siyi Yu`;diagnostics();
+  document.title=`${byId.get(id).name} — Serena`;diagnostics();
 }
 function closeAlbum(changeHistory=true){
   if(state.page!=='detail')return;
@@ -199,7 +199,7 @@ function showProjects(changeHistory=true){
   row.select(state.selectedId,{immediate:true});row.activate();
   transition=gsap.fromTo([root,home],{opacity:0},{opacity:1,duration:reduced?0:.35,overwrite:true});
   if(changeHistory)history.replaceState(null,'',location.pathname+location.search);
-  document.title='Siyi Yu — Design Engineering Portfolio';$('open-album').focus({preventScroll:true});diagnostics();
+  document.title='Serena — Design Engineering Portfolio';$('open-album').focus({preventScroll:true});diagnostics();
 }
 function setFilter(filter){
   state.filter=filter;state.ids=projects.filter(p=>filter==='all'||p.demo).map(p=>p.id);
